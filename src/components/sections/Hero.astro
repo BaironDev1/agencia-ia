@@ -1,6 +1,7 @@
 ---
 import ChatDemo from '../ChatDemo.astro';
 import Icon from '../Icon.astro';
+import { site } from '../../data/site';
 ---
 
 <section class="hero relative isolate overflow-hidden" aria-labelledby="hero-title">
@@ -14,7 +15,7 @@ import Icon from '../Icon.astro';
 
   <div class="container-page grid grid-cols-1 items-center gap-14 pt-[8.5rem] pb-20 sm:pt-[10rem] lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 lg:pt-[11rem] lg:pb-24">
     <div class="hero-text-exit">
-      <p class="eyebrow enter">Agencia de software e IA</p>
+      <p class="eyebrow enter">Agencia de software e IA en {site.area.city}</p>
 
       <h1 id="hero-title" class="text-display enter mt-6" style="--d: 1">
         Software e IA que <em

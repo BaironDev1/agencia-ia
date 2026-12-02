@@ -14,8 +14,11 @@ export const site = {
   // Eslogan de la marca: la "m" del logo, con el segundo arco más alto, lo representa.
   slogan: 'Amplificamos tu negocio',
   tagline: 'Amplificamos tu negocio con software e IA',
-  /** Título de la página de inicio en Google y al compartir (≈60 caracteres). */
-  seoTitle: 'Amply · Software e IA en Los Lagos · Amplificamos tu negocio',
+  /**
+   * Título de la página de inicio en Google y al compartir (≈60 caracteres).
+   * Lleva la ciudad y no la región: la gente busca "agencia de software puerto varas".
+   */
+  seoTitle: 'Amply · Agencia de software e IA en Puerto Varas',
   description:
     'Agencia de software e IA en Puerto Varas. Sistemas a medida y empleados IA por WhatsApp para empresas de Los Lagos y, en remoto, de todo Chile.',
   locale: 'es_CL',
