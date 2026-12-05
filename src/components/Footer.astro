@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { nav, site } from '../data/site';
+import { nav, site, softwarePage } from '../data/site';
 
 const year = new Date().getFullYear();
 const socials = site.social.filter((s) => s.href);
@@ -26,6 +26,7 @@ const socials = site.social.filter((s) => s.href);
           ))
         }
         <li><a href="/#contacto" class="text-muted hover:text-fg">Contacto</a></li>
+        <li><a href={softwarePage.path} class="text-muted hover:text-fg">{softwarePage.linkLabel}</a></li>
       </ul>
     </nav>
 

@@ -1,0 +1,90 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ChatDemo from '../components/ChatDemo.astro';
+import Services from '../components/sections/Services.astro';
+import FounderCard from '../components/FounderCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { site, softwarePage as page } from '../data/site';
+
+const whatsappHref = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(page.whatsappText)}`;
+---
+
+<Layout title={page.title} description={page.description}>
+  <section class="relative isolate overflow-hidden" aria-labelledby="software-title">
+    <div class="container-page grid items-center gap-14 pt-[8.5rem] pb-20 sm:pt-[10rem] lg:grid-cols-2 lg:gap-12 lg:pb-24">
+      <div>
+        <p class="eyebrow">{page.eyebrow}</p>
+        <h1 id="software-title" class="text-display mt-6">{page.heading}</h1>
+        <p class="mt-7 max-w-xl text-lg text-muted sm:text-xl">{page.intro}</p>
+        <p class="mt-5 max-w-xl text-sm text-muted">{page.area}</p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href={page.ctaHref} class="btn btn-primary">{page.cta}</a>
+          <a href={whatsappHref} class="btn btn-ghost" rel="noopener">{page.whatsappLabel}</a>
+        </div>
+        <p class="mt-4 max-w-xl text-sm text-subtle">{page.evaluationNote}</p>
+      </div>
+      <ChatDemo />
+    </div>
+  </section>
+
+  <Services />
+
+  <section class="border-t border-line py-28 sm:py-40" aria-labelledby="integraciones-title">
+    <div class="container-page">
+      <SectionHeading id="integraciones-title" eyebrow={page.integrationsEyebrow} title={page.integrationsTitle} intro={page.integrationsIntro} />
+      <div class="mt-14 grid gap-8 md:grid-cols-3">
+        {page.integrations.map((item) => (
+          <article class="border-t border-line pt-6">
+            <h3 class="text-xl font-medium">{item.title}</h3>
+            <p class="mt-4 text-muted">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-surface/30 py-28 sm:py-40" aria-labelledby="alcance-title">
+    <div class="container-page">
+      <SectionHeading id="alcance-title" eyebrow={page.scopeEyebrow} title={page.scopeTitle} />
+      <ol class="mt-14 grid gap-8 md:grid-cols-3">
+        {page.scope.map((item) => (
+          <li class="border-t border-line pt-6">
+            <h3 class="text-xl font-medium">{item.title}</h3>
+            <p class="mt-4 text-muted">{item.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="border-t border-line py-28 sm:py-40" aria-labelledby="responsable-title">
+    <div class="container-page">
+      <SectionHeading id="responsable-title" eyebrow={page.founderEyebrow} title={page.founderTitle} />
+      <div class="mx-auto mt-14 max-w-2xl"><FounderCard /></div>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-surface/30 py-28 sm:py-40" aria-labelledby="software-preguntas-title">
+    <div class="container-page">
+      <SectionHeading id="software-preguntas-title" eyebrow={page.faqEyebrow} title={page.faqTitle} />
+      <div class="mx-auto mt-14 max-w-3xl divide-y divide-line">
+        {page.faqs.map((faq) => (
+          <details class="group py-5">
+            <summary class="cursor-pointer py-2 text-lg font-medium">{faq.question}</summary>
+            <p class="mt-4 leading-relaxed text-muted">{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line py-28 sm:py-40" aria-labelledby="evaluacion-title">
+    <div class="container-page">
+      <SectionHeading id="evaluacion-title" eyebrow={page.contactEyebrow} title={page.contactTitle} intro={page.contactIntro} />
+      <div class="mt-10 flex flex-wrap justify-center gap-3">
+        <a href={page.ctaHref} class="btn btn-primary">{page.cta}</a>
+        <a href={whatsappHref} class="btn btn-ghost" rel="noopener">{page.whatsappLabel}</a>
+      </div>
+    </div>
+  </section>
+</Layout>
