@@ -265,6 +265,7 @@ const nextSteps = [
 </section>
 
 <script>
+  import { softwarePage } from '../../data/site';
   const form = document.querySelector<HTMLFormElement>('#contact-form');
 
   if (form) {
@@ -379,6 +380,10 @@ const nextSteps = [
       interest.hidden = !label;
       if (topic && [...topicField.options].some((option) => option.value === topic)) topicField.value = topic;
     };
+
+    if (new URLSearchParams(location.search).get('origen') === 'software-a-medida') {
+      setInterest(softwarePage.contactInterest);
+    }
 
     document.addEventListener('amply:interest', (event) => {
       const { label, topic } = (event as CustomEvent<{ label: string; topic?: string }>).detail;

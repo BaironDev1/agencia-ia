@@ -252,10 +252,56 @@ export const industries: {
 
 /** Los tres pilares del software, para quien busca el servicio por nombre. */
 export const softwarePillars: { icon: IconName; title: string; href?: string }[] = [
-  { icon: 'code', title: 'Sistemas a medida' },
+  { icon: 'code', title: 'Sistemas a medida', href: '/software-a-medida/' },
   { icon: 'flow', title: 'Automatizaciones' },
-  { icon: 'people', title: 'Equipo de desarrollo mensual', href: '#planes' },
+  { icon: 'people', title: 'Equipo de desarrollo mensual', href: '/#planes' },
 ];
+
+/** Una página comercial para toda el área de servicio, sin duplicados por ciudad. */
+export const softwarePage = {
+  path: '/software-a-medida/',
+  title: 'Software a medida en Puerto Montt y Puerto Varas',
+  description: 'Desarrollo de software a medida, sistemas e integraciones para tu empresa en Puerto Montt y Puerto Varas. Evalúa tu proyecto sin costo con Amply.',
+  linkLabel: 'Desarrollo de software a medida',
+  eyebrow: 'Software para tu empresa',
+  heading: 'Software a medida para tu operación.',
+  intro: 'Desarrollamos sistemas e integraciones para que dejes de copiar datos y puedas seguir cada trabajo.',
+  area: 'Base en Puerto Varas. Atendemos Puerto Montt y Los Lagos; en remoto, todo Chile.',
+  cta: 'Evalúa tu proyecto sin costo',
+  ctaHref: '/?origen=software-a-medida#contacto',
+  contactInterest: 'Software a medida e integraciones · página de software',
+  whatsappText: 'Hola, vengo de la página de software a medida de Amply. Quiero evaluar un sistema o una integración para mi empresa.',
+  whatsappLabel: 'Cuéntanos por WhatsApp',
+  evaluationNote: '30 minutos para revisar tu proceso, lo que usas hoy y el primer paso. Sin compromiso.',
+  integrationsEyebrow: 'Conecta lo que ya usas',
+  integrationsTitle: 'Tus sistemas tienen que conversar.',
+  integrationsIntro: 'Revisamos si tu tienda, facturación y planillas pueden conectarse antes de proponerte reemplazarlos.',
+  integrations: [
+    { title: 'Pedidos sin copiar y pegar.', text: 'De tu tienda a bodega y despacho, con el estado de cada pedido.' },
+    { title: 'Información donde la necesitas.', text: 'Ventas e inventario en un panel para decidir con datos al día.' },
+    { title: 'Conexiones que sí son viables.', text: 'La integración depende de los accesos y permisos de cada proveedor.' },
+  ],
+  scopeEyebrow: 'Antes de construir',
+  scopeTitle: 'Partimos por un proceso concreto.',
+  scope: [
+    { title: 'Revisamos tu operación.', text: 'Trae una planilla o muestra cómo haces hoy el trabajo.' },
+    { title: 'Acordamos qué resolver.', text: 'Definimos alcance, conexiones y cómo comprobar que funciona.' },
+    { title: 'Cotizamos con contexto.', text: 'La propuesta indica entregables y costos según lo que necesitas.' },
+  ],
+  founderEyebrow: 'Un responsable claro',
+  founderTitle: 'Habla con quien lo construye.',
+  faqEyebrow: 'Antes de decidir',
+  faqTitle: 'Resuelve tus dudas.',
+  faqs: [
+    { question: '¿Necesito reemplazar el sistema que ya uso?', answer: 'Primero revisamos qué funciona y qué se puede conectar. Si tu proveedor permite el acceso, podemos evaluar una integración en vez de reemplazar todo.' },
+    { question: '¿Qué define el precio de un sistema?', answer: 'El proceso que quieres resolver, los usuarios, los datos y las conexiones necesarias. Lo revisamos en la evaluación sin costo antes de preparar una propuesta.' },
+    { question: '¿Tiene que incluir inteligencia artificial?', answer: 'No. Un sistema puede ordenar tu operación sin IA. La incorporamos solo si ayuda a resolver una tarea concreta.' },
+    { question: '¿Cómo empezamos si mi empresa está en otra ciudad?', answer: 'Tenemos base en Puerto Varas y atendemos empresas de Puerto Montt y Los Lagos. También trabajamos en remoto en todo Chile. Escríbenos para coordinar la evaluación.' },
+  ],
+  contactEyebrow: 'Evaluación sin costo',
+  contactTitle: 'Muéstranos qué quieres ordenar.',
+  contactIntro: 'Cuéntanos qué haces hoy, dónde se traba y qué sistemas usas.',
+} as const;
 
 export const steps = [
   {

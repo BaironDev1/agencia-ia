@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { aiEmployees, aiPlans, faqs, industries, site, softwarePillars } from '../data/site';
+import { aiEmployees, aiPlans, faqs, industries, site, softwarePage, softwarePillars } from '../data/site';
 
 /**
  * /llms.txt: resumen factual de Amply para motores de IA (ChatGPT, Claude,
@@ -16,6 +16,7 @@ export const GET: APIRoute = () => {
     '',
     '## Servicios',
     '',
+    `- [${softwarePage.title}](${site.url}${softwarePage.path}): ${softwarePage.intro}`,
     ...softwarePillars.map((p) => `- ${p.title}`),
     '- Empleados IA: agentes que atienden clientes por WhatsApp, Instagram y web, 24/7, conectados a los sistemas de la empresa.',
     '',
