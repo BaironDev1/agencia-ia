@@ -1,0 +1,91 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+
+{
+  site.contact.whatsapp && (
+    <a
+      class="whatsapp-floating"
+      href={`https://wa.me/${site.contact.whatsapp}`}
+      aria-label={site.contact.whatsappLabel}
+    >
+      <Icon name="chat" class="size-6" />
+      <span aria-hidden="true" class="hidden sm:inline">WhatsApp</span>
+    </a>
+  )
+}
+
+<style>
+  .whatsapp-floating {
+    position: fixed;
+    inset-inline-end: max(1rem, env(safe-area-inset-right));
+    inset-block-end: max(1rem, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-inline-size: 3.5rem;
+    min-block-size: 3.5rem;
+    padding: 0.875rem;
+    border: 1px solid var(--color-on-accent);
+    border-radius: 999px;
+    background: var(--color-accent-fill);
+    color: var(--color-on-accent);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .whatsapp-floating:hover {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .whatsapp-floating:focus {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 4px;
+    border-radius: 999px;
+  }
+
+  .whatsapp-floating[data-obstructed],
+  :global(body:has(.site-menu:popover-open)) .whatsapp-floating,
+  :global(body:has(input:focus, textarea:focus, select:focus)) .whatsapp-floating {
+    visibility: hidden;
+  }
+</style>
+
+<script>
+  const link = document.querySelector<HTMLAnchorElement>('.whatsapp-floating');
+  if (link) {
+    // El enlace cede espacio al formulario y a cualquier control que cruce su esquina.
+    // visibility conserva su rectángulo para poder comprobar cuándo vuelve a caber.
+    const controls = [...document.querySelectorAll<HTMLElement>('a, button, input, textarea, select, summary, form')]
+      .filter((element) => element !== link && !link.contains(element));
+    const update = () => {
+      const corner = link.getBoundingClientRect();
+      const obstructed = controls.some((element) => {
+        if (!(element.checkVisibility?.() ?? element.getClientRects().length > 0)) return false;
+        const rect = element.getBoundingClientRect();
+        return rect.right > corner.left - 12 && rect.left < corner.right + 12
+          && rect.bottom > corner.top - 12 && rect.top < corner.bottom + 12;
+      });
+      link.toggleAttribute('data-obstructed', obstructed);
+    };
+    let pending = false;
+    const schedule = () => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => {
+        pending = false;
+        update();
+      });
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', schedule, { once: true });
+    document.fonts.ready.then(schedule);
+    new ResizeObserver(schedule).observe(document.body);
+    schedule();
+  }
+</script>

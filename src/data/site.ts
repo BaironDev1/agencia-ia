@@ -34,6 +34,7 @@ export const site = {
     email: 'contacto@amply.cl',
     // WhatsApp en formato internacional sin "+" ni espacios. Vacío = se oculta.
     whatsapp: '56957816001',
+    whatsappLabel: 'Escríbenos por WhatsApp',
     // Línea visible en Contacto. Vacío = se oculta.
     location: 'Puerto Varas, Los Lagos · Remoto en todo Chile',
     /**

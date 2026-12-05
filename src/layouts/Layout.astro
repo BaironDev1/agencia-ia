@@ -3,6 +3,7 @@ import { Font } from 'astro:assets';
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import WhatsAppFloating from '../components/WhatsAppFloating.astro';
 import { aiEmployees, faqs, site, softwarePillars } from '../data/site';
 
 interface Props {
@@ -181,6 +182,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
       <slot />
     </main>
     <Footer />
+    <WhatsAppFloating />
 
     <script>
       // Las cards de .stagger aparecen al entrar en pantalla; las que entran juntas,
